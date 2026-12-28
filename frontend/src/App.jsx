@@ -8,7 +8,7 @@ function Header() {
   const links = [['About','about'],['Skills','skills'],['Projects','projects'],['Journey','journey'],['Contact','contact']];
   return <header className="header"><a className="brand" href="#home">SB<span>.</span></a>
     <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
-    <nav className={open ? 'nav nav-open' : 'nav'}>{links.map(([label,id]) => <a key={id} href={'#'+id} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/resume.pdf" download>Download CV ↗</a></nav>
+    <nav className={open ? 'nav nav-open' : 'nav'}>{links.map(([label,id]) => <a key={id} href={'#'+id} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href={`${import.meta.env.BASE_URL}resume.pdf`} download>Download CV ↗</a></nav>
   </header>;
 }
 
@@ -49,7 +49,7 @@ function App() {
           <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button secondary" href="#contact">Let’s connect <Mail size={16}/></a></div>
           <div className="hero-meta"><span><MapPin size={15}/> {profile.location}</span><span><Code2 size={15}/> Java · Spring Boot · React</span></div>
         </div>
-        <div className="hero-visual"><button ref={photoRef} type="button" className="portrait-frame portrait-interactive" style={{ transform: `perspective(1000px) rotateX(${photoTilt.x}deg) rotateY(${photoTilt.y}deg)` }} onPointerMove={movePhoto} onPointerLeave={resetPhoto} onFocus={() => setPhotoTilt({x:-3,y:4})} onBlur={resetPhoto} onClick={() => setPhotoOpen(true)} aria-label="Enlarge Sai Bharath’s profile photo"><img src="/profile.webp" alt="Portrait of Sai Bharath Gollavilli" onError={e => {e.currentTarget.style.display='none';}}/><div className="portrait-fallback">SB</div><span className="photo-hint">VIEW PORTRAIT <ArrowUpRight size={13}/></span></button><div className="floating-card"><span className="float-icon"><Terminal size={17}/></span><div><b>Always learning</b><small>Building skills, one project at a time</small></div></div><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/></div>
+        <div className="hero-visual"><button ref={photoRef} type="button" className="portrait-frame portrait-interactive" style={{ transform: `perspective(1000px) rotateX(${photoTilt.x}deg) rotateY(${photoTilt.y}deg)` }} onPointerMove={movePhoto} onPointerLeave={resetPhoto} onFocus={() => setPhotoTilt({x:-3,y:4})} onBlur={resetPhoto} onClick={() => setPhotoOpen(true)} aria-label="Enlarge Sai Bharath’s profile photo"><img  src={`${import.meta.env.BASE_URL}profile.webp`} alt="Portrait of Sai Bharath Gollavilli" onError={e => {e.currentTarget.style.display='none';}}/><div className="portrait-fallback">SB</div><span className="photo-hint">VIEW PORTRAIT <ArrowUpRight size={13}/></span></button><div className="floating-card"><span className="float-icon"><Terminal size={17}/></span><div><b>Always learning</b><small>Building skills, one project at a time</small></div></div><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/></div>
         <a className="scroll-hint" href="#about"><ArrowDown size={15}/> SCROLL TO EXPLORE</a>
       </section>
 
