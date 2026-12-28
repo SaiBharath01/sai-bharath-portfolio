@@ -26,3 +26,119 @@ h1,h2,h3{letter-spacing:-.035em}h1{letter-spacing:-.055em;font-weight:800}h1 spa
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:20px}.hero-visual{grid-row:1}.hero-copy{grid-row:2}.portrait-frame{border-radius:22px}.photo-hint{opacity:1;transform:none}.project-card{border-radius:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.portrait-interactive{transform:none!important}}
 .portrait-fallback{z-index:0;pointer-events:none}.portrait-interactive{font:inherit;color:inherit;text-align:initial;appearance:none;-webkit-appearance:none}
+/* GitHub and LinkedIn social cards */
+
+.social-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 180px;
+  padding: 15px 20px;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 14px;
+
+  color: #f8fafc;
+  text-decoration: none;
+
+  transition: all 0.35s ease;
+}
+
+/* Logo styling */
+
+.social-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+
+  transition: transform 0.35s ease;
+}
+
+.github-icon {
+  color: #ffffff;
+}
+
+.linkedin-icon {
+  color: #0A66C2;
+}
+
+/* Text */
+
+.social-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.social-info span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.social-info small {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Arrow */
+
+.social-arrow {
+  width: 17px;
+  height: 17px;
+  margin-left: auto;
+  color: #60a5fa;
+
+  transition: transform 0.35s ease;
+}
+
+/* Smooth interactive hover */
+
+.social-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #60a5fa;
+
+  background: rgba(96, 165, 250, 0.12);
+
+  box-shadow:
+    0 10px 30px rgba(96, 165, 250, 0.25);
+}
+
+.social-card:hover .social-icon {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+.social-card:hover .social-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+  .social-links {
+    gap: 10px;
+  }
+
+  .social-card {
+    min-width: 0;
+    flex: 1;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .social-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
